@@ -1,0 +1,25 @@
+{
+  "protocol": "VICP",
+  "schemaVersion": "0.1.0",
+  "id": "urn:vicp:33333333-3333-4333-8333-333333333333",
+  "type": "agriculture.farm",
+  "name": "Example farm system",
+  "createdAt": "2026-12-11T10:00:00Z",
+  "updatedAt": "2026-12-11T10:00:00Z",
+  "roles": [{"role": "creator", "party": "farmer:example"}],
+  "representations": [],
+  "relationships": [
+    {
+      "predicate": "contains",
+      "target": "urn:vicp:44444444-4444-4444-8444-444444444444",
+      "issuedBy": "farmer:example",
+      "assertedAt": "2026-12-11T10:00:00Z"
+    }
+  ],
+  "extensions": {
+    "https://example.invalid/vicp/farm/v1": {
+      "subsystems": ["livestock", "water", "crops"],
+      "note": "Illustrative structure; not an agronomic certification."
+    }
+  }
+}
