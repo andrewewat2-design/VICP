@@ -1,0 +1,27 @@
+{
+  "protocol": "VICP",
+  "schemaVersion": "0.1.0",
+  "id": "urn:vicp:55555555-5555-4555-8555-555555555555",
+  "type": "environment.ecosystem",
+  "name": "Example wetland",
+  "createdAt": "2026-12-11T10:00:00Z",
+  "updatedAt": "2026-12-11T10:00:00Z",
+  "roles": [{"role": "creator", "party": "research-group:example"}],
+  "representations": [],
+  "claims": [
+    {
+      "id": "observation-001",
+      "predicate": "observation.water-level",
+      "value": {"value": 1.2, "unit": "m"},
+      "issuer": "sensor:example",
+      "issuedAt": "2026-12-11T10:00:00Z",
+      "verification": {"status": "unverified"}
+    }
+  ],
+  "extensions": {
+    "https://example.invalid/vicp/ecosystem/v1": {
+      "observationMethod": "example-method",
+      "confidence": "not-assessed"
+    }
+  }
+}
