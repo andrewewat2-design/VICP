@@ -1,0 +1,39 @@
+{
+  "protocol": "VICP",
+  "schemaVersion": "0.1.0",
+  "id": "urn:vicp:11111111-1111-4111-8111-111111111111",
+  "type": "digital-being",
+  "name": "Dominic",
+  "description": "Example fictional digital being; this record is illustrative.",
+  "createdAt": "2026-12-11T10:00:00Z",
+  "updatedAt": "2026-12-11T10:00:00Z",
+  "status": "active",
+  "roles": [
+    {"role": "creator", "party": "creator:example-studio"},
+    {"role": "controller", "party": "controller:example-studio"}
+  ],
+  "representations": [
+    {
+      "id": "avatar-v1",
+      "mediaType": "model/gltf+json",
+      "uri": "https://example.invalid/dominic/avatar.gltf",
+      "version": "1.0"
+    }
+  ],
+  "relationships": [],
+  "claims": [
+    {
+      "id": "claim-fictional-status",
+      "predicate": "entity.nature",
+      "value": "fictional",
+      "issuer": "creator:example-studio",
+      "issuedAt": "2026-12-11T10:00:00Z",
+      "verification": {"status": "unverified"}
+    }
+  ],
+  "extensions": {
+    "https://example.invalid/vicp/digital-being/v1": {
+      "personaProfile": "external-reference-not-included"
+    }
+  }
+}
