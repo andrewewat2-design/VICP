@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vicp.org/schemas/v0.1/twin-passport.schema.json",
+  "$id": "urn:vicp:schema:twin-passport:0.1.0",
   "title": "VICP Twin Passport v0.1",
   "description": "Draft, domain-neutral digital twin passport. Schema validation does not establish truth, ownership or safety.",
   "type": "object",
@@ -16,128 +16,12 @@
     "createdAt": {"type": "string", "format": "date-time"},
     "updatedAt": {"type": "string", "format": "date-time"},
     "status": {"enum": ["active", "retired", "tombstoned"]},
-    "roles": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["role", "party"],
-        "properties": {
-          "role": {"enum": ["creator", "controller", "custodian", "operator", "rightsHolder"]},
-          "party": {"type": "string", "minLength": 1, "maxLength": 512},
-          "scope": {"type": "string", "maxLength": 1000},
-          "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}
-        }
-      }
-    },
-    "representations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["id", "mediaType", "uri"],
-        "properties": {
-          "id": {"type": "string", "minLength": 1, "maxLength": 256},
-          "mediaType": {"type": "string", "minLength": 1, "maxLength": 128},
-          "format": {"type": "string", "maxLength": 128},
-          "uri": {"type": "string", "format": "uri", "maxLength": 2048},
-          "version": {"type": "string", "maxLength": 128},
-          "integrity": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["algorithm", "digest"],
-            "properties": {
-              "algorithm": {"const": "sha-256"},
-              "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
-            }
-          }
-        }
-      }
-    },
-    "relationships": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["predicate", "target"],
-        "properties": {
-          "predicate": {"type": "string", "minLength": 1, "maxLength": 256},
-          "target": {"type": "string", "minLength": 1, "maxLength": 512},
-          "issuedBy": {"type": "string", "maxLength": 512},
-          "assertedAt": {"type": "string", "format": "date-time"}
-        }
-      }
-    },
-    "claims": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["id", "predicate", "value", "issuer", "issuedAt"],
-        "properties": {
-          "id": {"type": "string", "minLength": 1, "maxLength": 256},
-          "predicate": {"type": "string", "minLength": 1, "maxLength": 256},
-          "value": {},
-          "issuer": {"type": "string", "minLength": 1, "maxLength": 512},
-          "issuedAt": {"type": "string", "format": "date-time"},
-          "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}},
-          "verification": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["status"],
-            "properties": {
-              "status": {"enum": ["unverified", "verified", "rejected", "disputed", "expired"]},
-              "method": {"type": "string", "maxLength": 256},
-              "verifiedAt": {"type": "string", "format": "date-time"},
-              "verifier": {"type": "string", "maxLength": 512}
-            }
-          },
-          "signature": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["suite", "keyId", "signatureValue"],
-            "properties": {
-              "suite": {"type": "string", "maxLength": 128},
-              "keyId": {"type": "string", "maxLength": 512},
-              "signatureValue": {"type": "string", "maxLength": 4096},
-              "canonicalization": {"type": "string", "maxLength": 128}
-            }
-          }
-        }
-      }
-    },
-    "access": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "policyUri": {"type": "string", "format": "uri"},
-        "defaultVisibility": {"enum": ["public", "restricted", "private"]}
-      }
-    },
-    "extensions": {
-      "type": "object",
-      "description": "Namespaced domain-specific extension data. Keys SHOULD be stable namespace URIs.",
-      "additionalProperties": true
-    }
+    "roles": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["role", "party"], "properties": {"role": {"enum": ["creator", "controller", "custodian", "operator", "rightsHolder"]}, "party": {"type": "string", "minLength": 1, "maxLength": 512}, "scope": {"type": "string", "maxLength": 1000}, "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}}}},
+    "representations": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "mediaType", "uri"], "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 256}, "mediaType": {"type": "string", "minLength": 1, "maxLength": 128}, "format": {"type": "string", "maxLength": 128}, "uri": {"type": "string", "format": "uri", "maxLength": 2048}, "version": {"type": "string", "maxLength": 128}, "integrity": {"type": "object", "additionalProperties": false, "required": ["algorithm", "digest"], "properties": {"algorithm": {"const": "sha-256"}, "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}}},
+    "relationships": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["predicate", "target"], "properties": {"predicate": {"type": "string", "minLength": 1, "maxLength": 256}, "target": {"type": "string", "minLength": 1, "maxLength": 512}, "issuedBy": {"type": "string", "maxLength": 512}, "assertedAt": {"type": "string", "format": "date-time"}}}},
+    "claims": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "predicate", "value", "issuer", "issuedAt"], "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 256}, "predicate": {"type": "string", "minLength": 1, "maxLength": 256}, "value": {}, "issuer": {"type": "string", "minLength": 1, "maxLength": 512}, "issuedAt": {"type": "string", "format": "date-time"}, "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}, "verification": {"type": "object", "additionalProperties": false, "required": ["status"], "properties": {"status": {"enum": ["unverified", "verified", "rejected", "disputed", "expired"]}, "method": {"type": "string", "maxLength": 256}, "verifiedAt": {"type": "string", "format": "date-time"}, "verifier": {"type": "string", "maxLength": 512}}}, "signature": {"type": "object", "additionalProperties": false, "required": ["suite", "keyId", "signatureValue"], "properties": {"suite": {"type": "string", "maxLength": 128}, "keyId": {"type": "string", "maxLength": 512}, "signatureValue": {"type": "string", "maxLength": 4096}, "canonicalization": {"type": "string", "maxLength": 128}}}}}},
+    "access": {"type": "object", "additionalProperties": false, "properties": {"policyUri": {"type": "string", "format": "uri"}, "defaultVisibility": {"enum": ["public", "restricted", "private"]}}},
+    "extensions": {"type": "object", "description": "Namespaced domain-specific extension data. Keys SHOULD be stable namespace URIs.", "additionalProperties": true}
   },
-  "$defs": {
-    "evidenceRef": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["uri"],
-      "properties": {
-        "uri": {"type": "string", "format": "uri", "maxLength": 2048},
-        "mediaType": {"type": "string", "maxLength": 128},
-        "integrity": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["algorithm", "digest"],
-          "properties": {
-            "algorithm": {"const": "sha-256"},
-            "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
-          }
-        }
-      }
-    }
-  }
+  "$defs": {"evidenceRef": {"type": "object", "additionalProperties": false, "required": ["uri"], "properties": {"uri": {"type": "string", "format": "uri", "maxLength": 2048}, "mediaType": {"type": "string", "maxLength": 128}, "integrity": {"type": "object", "additionalProperties": false, "required": ["algorithm", "digest"], "properties": {"algorithm": {"const": "sha-256"}, "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}}}
 }
